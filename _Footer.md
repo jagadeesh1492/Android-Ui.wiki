@@ -1,0 +1,1 @@
+The above examples are picked from native implementation of TextDrawable ,but i edited code samples to c# implementaion,Now iam working on examples,i will push the examples once i have dont ,Thanks
