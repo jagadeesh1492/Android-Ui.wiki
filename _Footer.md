@@ -1,1 +1,1 @@
-The above examples are picked from native implementation of TextDrawable ,but i edited code samples to c# implementaion,Now iam working on examples,i will push the examples once i have dont ,Thanks
+The above examples are picked from native implementation of TextDrawabl,but code samples are c# implementaion,Now iam working on examples,i will update the examples once i have Done ,Thanks
