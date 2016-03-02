@@ -104,7 +104,7 @@ image.SetImageDrawable(drawable);
 
 ```
 
-**7 Draw icons** 
+**7. Draw icons** 
 
 ```c#
 var  drawable = TextDrawable.TextDrwableBuilder.BuildRect(drwableicon, RandomColor)  
