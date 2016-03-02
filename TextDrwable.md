@@ -25,7 +25,7 @@ This light-weight library provides images with letter/text like the Gmail app. I
 ```
 **Note:** Specify width/height for the `ImageView` and the `drawable` will auto-scale to fit the size.
 ```c#
-var  drawable = TextDrawable.TextDrwableBuilder.BuildRect(text, RandomColor, RandomColor)  //if you dont need border just set transparent color
+var  drawable = TextDrawable.TextDrwableBuilder.BuildRect(text, RandomColor)  
 
 ImageView image = FindViewById<ImageView >(Resource.Id.image_view);
 image.SetImageDrawable(drawable);
@@ -37,9 +37,9 @@ image.SetImageDrawable(drawable);
 </p>
 
 ```c#
-var drawable1 = TextDrawable.TextDrwableBuilder.BuildRoundRect(text, RandomColor, ToPx(10), RandomColor); //radius in pixel
+var drawable1 = TextDrawable.TextDrwableBuilder.BuildRoundRect(text, RandomColor, ToPx(10)); //radius in pixel
 
-var drawable2 = TextDrawable.TextDrwableBuilder.BuildRound(text, RandomColor, RandomColor);
+var drawable2 = TextDrawable.TextDrwableBuilder.BuildRound(text, RandomColor);
 ```
 
 ####3. Add border:
@@ -50,8 +50,9 @@ var drawable2 = TextDrawable.TextDrwableBuilder.BuildRound(text, RandomColor, Ra
 ```c#
 TextDrawable drawable = TextDrawable.TextDrwableBuilder.BeginConfig()
                     .WithBorder(4) /* thickness in px */
+                    .WithBorderColor(Color.Transparent)/*defult color transparent
                 .EndConfig()
-                .BuildRoundRect("A", Color.RED, 10,Color.Transparent);
+                .BuildRoundRect("A", Color.RED, 10);
 ```
 
 ####4. Modify font style:
@@ -63,7 +64,7 @@ TextDrawable drawable = TextDrawable.TextDrwableBuilder.BeginConfig()
                 .TextColor(RandomColor)
                 .Bold()
                 .EndConfig()
-                .BuildRect(text, Color.DarkGray, RandomColor /*toPx(5)*/);
+                .BuildRect(text, Color.DarkGray);
 ```
 
 ####5. Mutiple drwables with same configuraion
@@ -73,8 +74,8 @@ TextDrawable drawable = TextDrawable.TextDrwableBuilder.BeginConfig()
  var rightText = "J";
 
 var builder =TextDrawable.TextDrwableBuilder.BeginConfig().Width(ToPx(29)).WithBorder(ToPx(2)).EndConfig().Rect();
-var left = builder.Build(leftText, RandomColor, Color.Transparent);
-var right = builder.Build(rightText, RandomColor, Color.Transparent);
+var left = builder.Build(leftText, RandomColor);
+var right = builder.Build(rightText, RandomColor);
             Drawable[] layerList =`
             {
                 new InsetDrawable(left, 0, 0, ToPx(31), 0),
@@ -96,14 +97,23 @@ var drawable = TextDrawable.TextDrwableBuilder.BeginConfig()
 					.Width(60)  // width in px
 					.Height(60) // height in px
 				.EndConfig()
-                .BuildRect("A", Color.RED,Color.Transparent);
+                .BuildRect("A", Color.RED);
 
 ImageView image = FindViewById<ImageView >(Resource.Id.image_view);
 image.SetImageDrawable(drawable);
 
 ```
 
-####7. Other features:
+**7 Draw icons** 
+
+```c#
+var  drawable = TextDrawable.TextDrwableBuilder.BuildRect(drwableicon, RandomColor)  
+
+ImageView image = FindViewById<ImageView >(Resource.Id.image_view);`
+image.SetImageDrawable(drawable);
+```
+
+####8. Other features:
 
 1. Mix-match with other drawables. Use it in conjunction with `LayerDrawable`, `InsetDrawable`, `AnimationDrawable`, `TransitionDrawable` etc.
 
